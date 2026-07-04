@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.production
+.pytest_cache/
+*.sqlite
+.DS_Store
+dist/
+build/

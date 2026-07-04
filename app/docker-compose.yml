@@ -1,0 +1,12 @@
+services:
+  travel-spotlight:
+    build: .
+    ports:
+      - "9999:8000"
+    env_file: .env.production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

@@ -1,0 +1,35 @@
+<div class="card results-header">
+  <div class="card__head">
+    <div>
+      <div class="card__title">Showing results for {{ destination.display_name }}</div>
+      <div class="faint" style="font-size:12.5px">5 curated places to visit</div>
+    </div>
+    <div class="row no-print">
+      <button class="btn btn--sm" id="copy-btn" type="button"
+        onclick="copyResults('copy-btn', 'copy-source')">Copy as text</button>
+      <button class="btn btn--sm" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid--2 place-cards mt-2">
+  {% for p in destination.places %}
+    <div class="card place-card">
+      <div class="card__body">
+        <div class="row between">
+          <h3>{{ p.name }}</h3>
+          <span class="badge {{ category_badge.get(p.category, '') }}">{{ p.category }}</span>
+        </div>
+        <p class="muted">{{ p.description }}</p>
+        <p class="why-visit"><strong>Why visit:</strong> {{ p.why_visit }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<pre id="copy-source" class="visually-hidden">{{ destination.display_name }} — 5 places to visit
+{% for p in destination.places %}
+{{ loop.index }}. {{ p.name }} ({{ p.category }})
+   {{ p.description }}
+   Why visit: {{ p.why_visit }}
+{% endfor %}</pre>

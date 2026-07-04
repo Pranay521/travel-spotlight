@@ -1,0 +1,19 @@
+<div class="card empty not-found">
+  <div class="empty__icon">🗺️</div>
+  <p><strong>We don't have "{{ query }}" in our curated list yet.</strong></p>
+  <p class="muted">Travel Spotlight covers a curated set of popular destinations rather than
+    every place on Earth — here are some that are covered:</p>
+  <div class="row wrap" style="justify-content:center; margin-top: 14px">
+    {% for d in featured %}
+      <button
+        type="button"
+        class="chip"
+        hx-post="/search"
+        hx-target="#results"
+        hx-swap="innerHTML"
+        hx-indicator="#search-spinner"
+        hx-vals='{"place": "{{ d.display_name }}"}'
+      >{{ d.display_name }}</button>
+    {% endfor %}
+  </div>
+</div>

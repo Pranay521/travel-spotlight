@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — find the 5 best places to visit{% endblock %}
+{% block heading %}Search{% endblock %}
+{% block actions %}
+  <span class="htmx-indicator" id="search-spinner"><span class="spinner"></span></span>
+{% endblock %}
+{% block content %}
+  <div class="hero-search no-print">
+    <h2 class="hero-search__title">Where are you headed?</h2>
+    <p class="muted hero-search__subtitle">Type any city, region, or country and get 5 curated places worth visiting.</p>
+    <form
+      hx-post="/search"
+      hx-target="#results"
+      hx-swap="innerHTML"
+      hx-indicator="#search-spinner"
+      class="hero-search__form"
+    >
+      <input
+        class="input hero-search__input"
+        type="text"
+        name="place"
+        placeholder="e.g. Kyoto, Iceland, Buenos Aires…"
+        maxlength="100"
+        autocomplete="off"
+        autofocus
+      >
+      <button class="btn btn--primary hero-search__submit" type="submit">Find places</button>
+    </form>
+    <div class="row wrap mt-2">
+      <span class="faint" style="font-size:12.5px">Try:</span>
+      {% for d in featured %}
+        <button
+          type="button"
+          class="chip"
+          hx-post="/search"
+          hx-target="#results"
+          hx-swap="innerHTML"
+          hx-indicator="#search-spinner"
+          hx-vals='{"place": "{{ d.display_name }}"}'
+        >{{ d.display_name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div id="results" class="mt-3">
+    {% include "partials/search_prompt.html" %}
+  </div>
+{% endblock %}
